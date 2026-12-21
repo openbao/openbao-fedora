@@ -24,6 +24,11 @@ listener "tcp" {
 #  tls_key_file  = "/etc/openbao.d/tls/tls.key"
 #}
 
+# Unix domain socket for local clients
+#listener "unix" {
+#  address = "/run/openbao/openbao.sock"
+#}
+
 # Example AWS KMS auto unseal
 #seal "awskms" {
 #  region = "us-east-1"
