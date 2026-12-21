@@ -2,14 +2,11 @@
 
 ui = true
 
-storage "file" {
+storage "raft" {
   path = "/var/lib/openbao/data"
 }
-
-#storage "consul" {
-#  address = "127.0.0.1:8500"
-#  path    = "openbao"
-#}
+api_addr = "http://localhost:8200"
+cluster_addr = "http://localhost:8201"
 
 # HTTP listener
 listener "tcp" {
