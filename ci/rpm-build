@@ -33,5 +33,23 @@ su testuser -c '
   mv $(arch)/* .
 '
 
-dnf install -y src/openbao-*.$(arch).rpm
+set -e
+dnf install -y jq src/openbao-*.$(arch).rpm
 bao version
+
+# do a test initialize & unseal
+systemctl start openbao
+export BAO_ADDR=http://localhost:8200
+# allow up to 10 seconds to start
+TRY=0; while [ "$TRY" -lt 10 ]; do
+  if bao operator init -key-shares=1 -key-threshold=1 -format=json >/var/lib/openbao/keys.json; then
+    break
+  fi
+  sleep 1
+done
+OUT="$(echo '{ "key" : "'$(jq -r ".unseal_keys_b64[0]" /var/lib/openbao/keys.json)'" }' | curl -sS -X PUT -d @- $BAO_ADDR/v1/sys/unseal)"
+[ "$(echo "$OUT" | jq -r .sealed)" = "false" ]
+jq -r ".root_token" /var/lib/openbao/keys.json >~/.vault-token
+bao operator raft list-peers
+systemctl stop openbao
+rm -f ~/.vault-token
