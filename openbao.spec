@@ -2,12 +2,12 @@
 
 # This macro can be slightly different than %%{version}.
 # For example, it should have a dash instead of tilde for release candidates.
-%global package_version 2.7.3
+%global package_version 2.7.4
 
 %global oldname vault
 
 Name: openbao
-Version: 2.7.3
+Version: 2.7.4
 Release: %autorelease
 Summary: A tool for securely accessing secrets
 # See LICENSE for primary license
@@ -121,7 +121,7 @@ Provides: bundled(golang(github.com/fxamacker/cbor/v2)) = v2.9.0
 Provides: bundled(golang(github.com/getsentry/sentry-go)) = v0.27.0
 Provides: bundled(golang(github.com/go-asn1-ber/asn1-ber)) = v1.5.8
 Provides: bundled(golang(github.com/go-jose/go-jose/v3)) = v3.0.5
-Provides: bundled(golang(github.com/go-jose/go-jose/v4)) = v4.1.4
+Provides: bundled(golang(github.com/go-jose/go-jose/v4)) = v4.1.9
 Provides: bundled(golang(github.com/go-ldap/ldap/v3)) = v3.4.14
 Provides: bundled(golang(github.com/go-logr/logr)) = v1.4.4
 Provides: bundled(golang(github.com/go-logr/stdr)) = v1.2.2
@@ -306,19 +306,20 @@ Provides: bundled(golang(go.etcd.io/bbolt)) = v1.5.0
 Provides: bundled(golang(go.opentelemetry.io/auto/sdk)) = v1.2.1
 Provides: bundled(golang(go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc)) = v0.67.0
 Provides: bundled(golang(go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp)) = v0.67.0
-Provides: bundled(golang(go.opentelemetry.io/otel)) = v1.45.0
-Provides: bundled(golang(go.opentelemetry.io/otel/metric)) = v1.45.0
-Provides: bundled(golang(go.opentelemetry.io/otel/sdk)) = v1.45.0
-Provides: bundled(golang(go.opentelemetry.io/otel/trace)) = v1.45.0
+Provides: bundled(golang(go.opentelemetry.io/otel)) = v1.47.0
+Provides: bundled(golang(go.opentelemetry.io/otel/log)) = v1.47.0
+Provides: bundled(golang(go.opentelemetry.io/otel/metric)) = v1.47.0
+Provides: bundled(golang(go.opentelemetry.io/otel/sdk)) = v1.47.0
+Provides: bundled(golang(go.opentelemetry.io/otel/trace)) = v1.47.0
 Provides: bundled(golang(go.uber.org/multierr)) = v1.11.0
 Provides: bundled(golang(go.uber.org/zap)) = v1.28.0
 Provides: bundled(golang(go.uber.org/zap/exp)) = v0.3.0
 Provides: bundled(golang(go.yaml.in/yaml/v2)) = v2.4.4
 Provides: bundled(golang(go.yaml.in/yaml/v3)) = v3.0.5
-Provides: bundled(golang(golang.org/x/crypto)) = v0.59.0
+Provides: bundled(golang(golang.org/x/crypto)) = v0.60.0
 Provides: bundled(golang(golang.org/x/exp)) = v0.0.0~20260112195511~716be5621a96
 Provides: bundled(golang(golang.org/x/mod)) = v0.42.0
-Provides: bundled(golang(golang.org/x/net)) = v0.62.0
+Provides: bundled(golang(golang.org/x/net)) = v0.64.0
 Provides: bundled(golang(golang.org/x/oauth2)) = v0.36.0
 Provides: bundled(golang(golang.org/x/sync)) = v0.25.0
 Provides: bundled(golang(golang.org/x/sys)) = v0.50.0
