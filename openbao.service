@@ -3,6 +3,9 @@ Description="Openbao - A tool for managing secrets"
 Documentation=https://openbao.org/docs/
 Requires=network-online.target
 After=network-online.target
+# Give up after 5 back to back restarts, set below to happen every 5 seconds
+StartLimitIntervalSec=60s
+StartLimitBurst=5
 
 [Service]
 User=openbao
@@ -14,12 +17,13 @@ PrivateTmp=yes
 PrivateDevices=yes
 CapabilityBoundingSet=CAP_SYSLOG
 NoNewPrivileges=yes
-ExecStart=/usr/bin/bao server -config=/etc/openbao.d
+ExecStart=/bin/sh -c "/usr/libexec/openbao/precheck.sh && exec /usr/bin/bao server -config=/etc/openbao.d"
 ExecReload=/bin/kill --signal HUP $MAINPID
 KillMode=process
 KillSignal=SIGINT
 Restart=on-failure
 RestartSec=5
+RestartPreventExitStatus=255
 TimeoutStopSec=30
 LimitNOFILE=65536
 MemorySwapMax=0

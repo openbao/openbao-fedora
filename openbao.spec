@@ -1535,6 +1535,12 @@ mkdir -p %{buildroot}%{_sysconfdir}/%{name}.d/tls
 cp -p %{name}.hcl %{buildroot}%{_sysconfdir}/%{name}.d
 ln -s %{name}.d %{buildroot}%{_sysconfdir}/%{oldname}.d
 
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -p precheck.sh %{buildroot}%{_libexecdir}/%{name}
+
+mkdir -p %{buildroot}%{_datadir}/%{name}
+cp -p filemigrateraft.hcl %{buildroot}%{_datadir}/%{name}
+
 mkdir -p %{buildroot}%{_datadir}/man/man1
 cp -p bao.1 %{buildroot}%{_datadir}/man/man1
 ln -s bao.1 %{buildroot}%{_datadir}/man/man1/%{oldname}.1
@@ -1574,6 +1580,8 @@ cp %{SOURCE2} %{buildroot}%{_sysusersdir}/%{name}.conf
 %attr(0700,%{name},%{name}) %dir %{_sharedstatedir}/%{name}
 %{_unitdir}/%{name}.service
 %{_sysusersdir}/%{name}.conf
+%{_libexecdir}/%{name}
+%{_datadir}/%{name}
 %{_datadir}/man/man1/bao.1*
 %license LICENSE
 %license LICENSE_DEPENDENCIES.md
