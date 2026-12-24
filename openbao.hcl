@@ -3,7 +3,7 @@
 ui = true
 
 storage "raft" {
-  path = "/var/lib/openbao/data"
+  path = "/var/lib/openbao"
 }
 api_addr = "http://localhost:8200"
 cluster_addr = "http://localhost:8201"
